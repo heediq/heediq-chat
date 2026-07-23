@@ -26,6 +26,10 @@ describe('loadContextMemory', () => {
             Items: [{ category: 'requirements', text: 'Support SSO', status: 'kept' }],
           })
         }
+        // Decision-ledger query — must bind :cid, or DynamoDB rejects the
+        // KeyConditionExpression with a ValidationException at runtime.
+        expect(cmd.input.KeyConditionExpression).toBe('contextId = :cid')
+        expect(cmd.input.ExpressionAttributeValues[':cid']).toBe(CTX)
         return Promise.resolve({
           Items: [{ topic: 'Auth provider', answer: 'Cognito', status: 'confirmed' }],
         })

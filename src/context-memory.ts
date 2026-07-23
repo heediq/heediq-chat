@@ -101,6 +101,7 @@ async function loadLedgerAnswers(
       new QueryCommand({
         TableName: decisionLedgerTable,
         KeyConditionExpression: 'contextId = :cid',
+        ExpressionAttributeValues: { ':cid': contextId },
         ExclusiveStartKey: lastKey,
       }),
     )
