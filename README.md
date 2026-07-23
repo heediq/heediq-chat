@@ -132,6 +132,12 @@ itself with a fake stream object exposing `on('text', ...)`/`finalMessage()`, si
 streaming interface (event emitter + deferred final message) doesn't map cleanly onto a single
 HTTP response mock. `DeltaBatcher`'s cadence is tested with Vitest fake timers.
 
+### E2E smoke (`tests/e2e/`, D-147)
+`tests/e2e/chat-smoke.mjs` (`pnpm run e2e:chat`) is a scripted happy-path smoke against the **real
+deployed stack** — create Context → conversation → post → assert `chat_delta`/`chat_complete` over
+WS. It runs **deliberately after a deploy**, not in the pre-PR gate, and catches deploy/config/wiring
+gaps no mocked test can. See `tests/e2e/README.md` for env vars and how to get an ID token.
+
 ## Gotchas & Constraints
 
 - **This worker pushes WS directly — it does not follow the summarization worker's DDB-stream
