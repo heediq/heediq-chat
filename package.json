@@ -8,6 +8,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:pre-pr": "pnpm run typecheck && pnpm run test",
+    "e2e:chat": "node tests/e2e/chat-smoke.mjs",
     "bundle": "esbuild src/lambda.ts --bundle --platform=node --target=node22 --format=cjs --outfile=dist/index.js --external:@aws-sdk/*"
   },
   "dependencies": {
